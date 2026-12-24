@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maligayang Pasko, Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#14432f;--paper:#fffdf8;--ink:#2b2523;--red:#b3202e;--wire:#8fb59f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b271c;--paper:#1d2a24;--ink:#f3eee4;--red:#ff8b8b;--wire:#4f7562}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:Lora,Georgia,serif;color:var(--ink);padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto}
+.lights{display:flex;justify-content:space-between;border-top:2px solid var(--wire);margin:0 8px 20px}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#ffd35a;box-shadow:0 0 12px #ffd35a}
+.lights i:nth-child(3n+2){background:#ff5c5c;box-shadow:0 0 12px #ff5c5c}
+.lights i:nth-child(3n){background:#6fd3ff;box-shadow:0 0 12px #6fd3ff}
+article{background:var(--paper);border-radius:6px;padding:32px 24px;line-height:1.75}
+h1,.sign{font-family:Caveat,"Segoe Script",cursive;color:var(--red);line-height:1.15}
+h1{font-size:2.6rem;margin-bottom:20px}
+p{margin-bottom:16px}
+.sign{font-size:1.9rem;margin:28px 0 0;text-align:right}
+#gift{display:none}
+.js #gift{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;width:100%;min-height:80vh;background:none;border:0;cursor:pointer;color:#fff;font:700 2rem Caveat,"Segoe Script",cursive}
+.js main,.js.open #gift{display:none}
+.js.open main{display:block;animation:in 1s ease}
+.box{position:relative;display:block;width:150px;height:110px;margin-top:40px;background:#b3202e;animation:wiggle 1.6s infinite}
+.lid{position:absolute;left:-10px;top:-28px;width:170px;height:32px;background:#d0343f;border-radius:4px;transition:transform .6s}
+.box:after,.lid:after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 13px);width:26px;background:#ffd35a}
+.lid:before{content:"🎀";position:absolute;left:0;right:0;top:-40px;font-size:2.6rem;text-align:center}
+.opening .box{animation:none}
+.opening .lid{transform:translateY(-70px) rotate(-18deg)}
+.fall{position:fixed;top:-40px;font-size:1.4rem;pointer-events:none;animation:fall linear forwards}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-5deg)}84%{transform:rotate(5deg)}92%{transform:rotate(-3deg)}}
+@keyframes in{from{opacity:0;transform:scale(.8)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<button id="gift" type="button"><span class="box" aria-hidden="true"><span class="lid"></span></span><span>May surprise ako sa iyo, Love.<br>Pindutin mo!</span></button>
+<main>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<article>
+<h1>Maligayang Pasko, Love! 🎄</h1>
+<p>Gusto ko lang malaman mo na sobrang saya ko na nakilala kita. Nitong Nobyembre lang tayo nagsimulang mag-usap, pero naging espesyal ka na agad sa mga araw ko.</p>
+<p>Alam kong wala pa tayong label, at naiintindihan ko kung bakit. Nirerespeto ko ang mama mo at ang mga bilin niya, kaya hindi kita mamadaliin o pipilitin. Ang mahalaga sa akin ay komportable ka at masaya, at handa akong maghintay sa tamang panahon.</p>
+<p>Ngayong Pasko, hiling ko para sa iyo ang mabuting kalusugan, saya, at masayang pagdiriwang kasama ang pamilya mo. Sana balang araw, maipakita ko rin sa mama mo na malinis ang intensyon ko at nirerespeto kita.</p>
+<p>Salamat sa pagiging ikaw. Maligayang Pasko ulit, Love. ❤️</p>
+<p class="sign">Nagmamahal,<br>ang iyong Love</p>
+</article>
+</main>
+<script>
+var r=document.documentElement,g=document.getElementById('gift');
+r.classList.add('js');
+g.onclick=function(){
+  g.classList.add('opening');
+  setTimeout(function(){
+    r.classList.add('open');scrollTo(0,0);
+    for(var i=0;i<40;i++){
+      var f=document.createElement('span');
+      f.className='fall';
+      f.textContent=['❤️','❄️','🎄','✨'][i%4];
+      f.style.left=Math.random()*92+'vw';
+      f.style.animationDuration=3+Math.random()*3+'s';
+      f.style.animationDelay=Math.random()*2+'s';
+      f.onanimationend=function(){this.remove()};
+      document.body.appendChild(f);
+    }
+  },700);
+};
+</script>
+</body>
+</html>

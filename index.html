@@ -35,6 +35,11 @@ p{margin-bottom:16px}
 @keyframes in{from{opacity:0;transform:scale(.8)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+#reply{margin-top:20px;background:var(--paper);border-radius:6px;padding:24px}
+#reply label{display:block;font:700 1.6rem Caveat,"Segoe Script",cursive;color:var(--red);margin-bottom:8px}
+#reply textarea{width:100%;min-height:110px;padding:12px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--wire);border-radius:6px}
+#reply button{margin-top:12px;width:100%;padding:12px;font:inherit;color:#fff;background:#b3202e;border:0;border-radius:6px;cursor:pointer}
+#status{margin:12px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -49,6 +54,12 @@ p{margin-bottom:16px}
 <p>Salamat sa pagiging ikaw. Maligayang Pasko ulit, Love. ❤️</p>
 <p class="sign">Nagmamahal,<br>ang iyong Love</p>
 </article>
+<form id="reply" hidden>
+<label for="msg">May gusto ka bang sabihin, Love? 💌</label>
+<textarea id="msg" name="message" required placeholder="Isulat mo rito... (mapupunta ito sa email ko)"></textarea>
+<button type="submit">Ipadala</button>
+<p id="status" role="status"></p>
+</form>
 </main>
 <script>
 var r=document.documentElement,g=document.getElementById('gift');
@@ -68,6 +79,21 @@ g.onclick=function(){
       document.body.appendChild(f);
     }
   },700);
+};
+</script>
+<script>
+var KEY='21434a16-6eca-4292-840f-892331aa771e';
+var replyForm=document.getElementById('reply'),replyStatus=document.getElementById('status'),replyButton=replyForm.querySelector('button');
+replyForm.hidden=/^PASTE/.test(KEY);
+replyForm.onsubmit=function(e){
+  e.preventDefault();
+  replyButton.disabled=true;
+  replyStatus.textContent='Ipinapadala...';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Sagot ni Love',message:document.getElementById('msg').value})})
+    .then(function(res){return res.json()})
+    .then(function(data){if(!data.success)throw 0;replyForm.reset();replyStatus.textContent='Naipadala na. Salamat, Love! ❤️'})
+    .catch(function(){replyStatus.textContent='Hindi naipadala. Pakisubukan ulit.'})
+    .then(function(){replyButton.disabled=false});
 };
 </script>
 </body>
